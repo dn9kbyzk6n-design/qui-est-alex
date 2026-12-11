@@ -21,7 +21,7 @@ button, input, textarea, select { font: inherit; }
 .petit { font-size: 13px; }
 
 /* ---------- Mise en page cellulaire ---------- */
-.tel { max-width: 480px; margin: 0 auto; padding: 24px 18px 28px; display: flex; flex-direction: column; gap: 16px; min-height: 100vh; }
+.tel { max-width: 480px; margin: 0 auto; padding: 20px 18px 32px; display: flex; flex-direction: column; gap: 16px; }
 .tel h1 { margin: 0; font-size: 28px; line-height: 1.1; }
 .tel h2 { margin: 0; font-size: 21px; line-height: 1.2; }
 .pile { display: flex; flex-direction: column; gap: 8px; }
