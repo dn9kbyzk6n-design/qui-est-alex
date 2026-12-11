@@ -65,7 +65,7 @@ function bandeau() {
 function enTete() {
   const eq = etat.equipes[session.b];
   const b = etat.config.binomes[session.b];
-  return `<div class="rangee">${avatarHtml(eq.avatar, 44)}<div class="pile" style="gap:2px"><div class="sg" style="font-weight:700;font-size:18px">${esc(eq.nom)}</div><div class="petit doux">${esc(nomsBinome(b))}</div></div></div>`;
+  return `<div class="rangee">${avatarHtml(eq.avatar, 36)}<div class="pile" style="gap:2px"><div class="sg" style="font-weight:700;font-size:18px">${esc(eq.nom)}</div><div class="petit doux">${esc(nomsBinome(b))}</div></div></div>`;
 }
 
 function vueCode(erreur) {
@@ -74,7 +74,7 @@ function vueCode(erreur) {
   ${erreur ? `<div class="bandeau" style="background:#E5484D;color:#fff">${esc(erreur)}</div>` : ""}
   <form class="pile" data-form="code">
     <div class="champ"><label for="code">Code de la partie</label>
-    <input id="code" name="code" autocomplete="off" autocapitalize="characters" value="${esc(code)}" style="font-family:'Space Grotesk',sans-serif;font-size:22px;letter-spacing:.12em;border:2px solid var(--jaune)"></div>
+    <input id="code" name="code" autocomplete="off" autocapitalize="characters" value="${esc(code)}" style="font-family:'Space Grotesk',sans-serif;font-size:20px;letter-spacing:.12em;border:2px solid var(--jaune)"></div>
     <button class="btn" type="submit">Continuer</button>
   </form>`;
 }
@@ -101,7 +101,7 @@ function vuePion() {
   <div class="pile"><div style="font-weight:600">Choisissez votre avatar</div>
   <div class="grille-av">${AVATARS.map((a, i) => {
     const p = pris[i];
-    return `<button class="choix ${actuel === i ? "actif" : ""} ${p ? "pris" : ""}" ${p ? "disabled" : ""} data-action="avatar" data-i="${i}">${avatarHtml(i, 38, p ? "eteint" : "")}<span>${esc(a.nom)}${p ? "<br><span class='petit'>Déjà pris</span>" : ""}</span></button>`;
+    return `<button class="choix ${actuel === i ? "actif" : ""} ${p ? "pris" : ""}" ${p ? "disabled" : ""} data-action="avatar" data-i="${i}">${avatarHtml(i, 32, p ? "eteint" : "")}<span>${esc(a.nom)}${p ? "<br><span class='petit'>Déjà pris</span>" : ""}</span></button>`;
   }).join("")}</div></div>
   <div class="espace"></div>
   <button class="btn" data-action="valider-equipe">C'est parti!</button>
@@ -148,9 +148,9 @@ function vueQuestion(q) {
     const bloc = (aff, cle) => `<div class="carte pile">
       <div class="sg" style="font-weight:700">Affiche ${deux(aff)} · ${esc(AFFICHES[aff])}</div>
       <div class="petit" style="color:var(--jaune);font-weight:600">Apportée par ${esc(porteur(b, aff))}</div>
-      <div class="champ"><label for="${cle}1" class="petit doux" style="font-weight:500">Information 1</label><textarea id="${cle}1" rows="2" data-brouillon="${cle}1" data-requis></textarea></div>
-      <div class="champ"><label for="${cle}2" class="petit doux" style="font-weight:500">Information 2</label><textarea id="${cle}2" rows="2" data-brouillon="${cle}2" data-requis></textarea></div></div>`;
-    return haut + `<p class="doux" style="margin:0">Avant de raconter, mettez vos notes en commun. Chacun entre 2 informations de l'affiche qu'il a étudiée.</p>
+      <div class="champ"><label for="${cle}1" class="petit doux" style="font-weight:500">Information 1</label><textarea id="${cle}1" rows="1" class="auto" data-brouillon="${cle}1" data-requis></textarea></div>
+      <div class="champ"><label for="${cle}2" class="petit doux" style="font-weight:500">Information 2</label><textarea id="${cle}2" rows="1" class="auto" data-brouillon="${cle}2" data-requis></textarea></div></div>`;
+    return haut + `<p class="petit doux" style="margin:0">Mettez vos notes en commun : chacun entre 2 informations de l'affiche qu'il a étudiée.</p>
       ${bloc(x.a, "a")}${bloc(x.b, "b")}
       <p class="petit doux" style="text-align:center;margin:0">Les 4 cases doivent être remplies pour dévoiler l'objet surprise.</p>
       <button class="btn" data-action="devoiler" data-cible="requis">Dévoiler l'objet surprise</button>`;
@@ -250,7 +250,9 @@ function apresRendu() {
     let v = session && session.b ? localStorage.getItem(cleBrouillon(q, k)) : null;
     if (v == null) v = valeurServeur(q, k);
     el.value = v || "";
-    el.addEventListener("input", () => { localStorage.setItem(cleBrouillon(q, k), el.value); verifier(); });
+    const ajuster = () => { if (el.classList.contains("auto")) { el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; } };
+    ajuster();
+    el.addEventListener("input", () => { localStorage.setItem(cleBrouillon(q, k), el.value); ajuster(); verifier(); });
   });
   verifier();
 }
