@@ -20,8 +20,24 @@ export const CODE_DEFAUT = "ALEX26";
 export function refPartie(code, chemin) {
   return ref(db, "parties/" + code + (chemin ? "/" + chemin : ""));
 }
-export function ecouter(code, cb) {
-  return onValue(refPartie(code), (snap) => cb(snap.val() || {}));
+export function ecouter(code, cb, surErreur) {
+  return onValue(refPartie(code), (snap) => cb(snap.val() || {}), (err) => {
+    console.error(err);
+    const msg = String(err && (err.code || err.message) || err);
+    const texte = /permission/i.test(msg)
+      ? "Accès refusé par la base de données Firebase. Vérifiez les règles de la Realtime Database (onglet Règles)."
+      : "Impossible de joindre la base de données : " + msg;
+    if (surErreur) surErreur(texte); else afficherErreur(texte);
+  });
+}
+export function afficherErreur(texte) {
+  let d = document.getElementById("erreur-globale");
+  if (!d) {
+    d = document.createElement("div"); d.id = "erreur-globale";
+    d.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#E5484D;color:#fff;font:600 15px Inter,sans-serif;padding:12px 16px;border-radius:12px;text-align:center";
+    document.body.appendChild(d);
+  }
+  d.textContent = texte;
 }
 export function ecrire(code, chemin, valeur) { return set(refPartie(code, chemin), valeur); }
 export function maj(code, chemin, valeurs) { return update(refPartie(code, chemin), valeurs); }

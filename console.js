@@ -16,6 +16,7 @@ function brancher(c) {
   $("adresse").innerHTML = `<a href="${esc(adresseEleve(c))}" target="_blank" rel="noopener" style="color:#1E4A80">${esc(adresseEleve(c))}</a>`;
   editeursFaits = false;
   if (desabonner) desabonner();
+  $("zone-creation").innerHTML = `<section class="bloc"><p style="margin:0;color:#4A5D78">Connexion à la base de données…</p></section>`;
   desabonner = ecouter(c, (d) => { etat = d; rendre(); });
 }
 
@@ -31,6 +32,7 @@ const PHASES = [
 ];
 
 function rendre() {
+  if (!etat) return;
   const cfg = etat && etat.config;
   $("zone-creation").innerHTML = cfg ? "" : `<section class="bloc pile"><h2>La partie ${esc(code)} n'existe pas encore</h2>
     <p style="margin:0">Créez-la avec les 7 binômes et les objets surprises prévus. Vous pourrez les modifier ensuite.</p>
