@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui est Alex? · Console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="console">
+<header>
+  <div class="wrap rangee" style="flex-wrap:wrap;gap:12px 28px">
+    <div class="pile" style="gap:2px;flex-grow:1">
+      <div class="sg" style="font-weight:700;font-size:22px">Qui est Alex? · Console</div>
+      <div class="petit doux">221-155 Profession technologue · TP2B</div>
+    </div>
+    <form id="form-code" class="rangee">
+      <label for="code" class="petit doux">Code de la partie</label>
+      <input id="code" autocomplete="off" style="width:130px;border-radius:10px;border:2px solid var(--jaune);background:var(--deep);color:var(--jaune);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.1em;padding:6px 10px">
+      <button class="btn secondaire" style="min-height:44px;color:var(--texte);border-color:rgba(255,255,255,.4)">Ouvrir</button>
+    </form>
+    <a id="lien-ecran" class="btn" target="_blank" rel="noopener" style="min-height:44px">Ouvrir l'écran projeté ↗</a>
+  </div>
+</header>
+<main class="wrap pile" style="gap:20px;padding-top:24px;padding-bottom:40px">
+  <div id="zone-creation"></div>
+  <ol id="phases" class="phases"></ol>
+  <div class="grille-console">
+    <div class="large">
+      <section class="bloc"><div id="suivi"></div></section>
+      <section class="bloc"><details id="det-reponses"><summary class="sg" style="font-weight:700;font-size:18px;cursor:pointer">Lire les réponses (visible par vous seulement)</summary><div id="reponses" style="margin-top:12px"></div></details></section>
+      <section class="bloc"><details><summary class="sg" style="font-weight:700;font-size:18px;cursor:pointer">Modifier les binômes</summary><div id="ed-binomes" style="margin-top:12px"></div></details></section>
+    </div>
+    <div class="etroit">
+      <section class="bloc pilote"><div id="pilote"></div></section>
+      <section class="bloc"><div id="message"></div></section>
+      <section class="bloc"><div id="ed-objets"></div></section>
+      <section class="bloc"><details><summary class="sg" style="font-weight:700;font-size:18px;cursor:pointer">Points (secret)</summary><div id="points" style="margin-top:12px"></div></details></section>
+      <section class="bloc"><div class="pile"><h2>Adresse pour les étudiants</h2><div id="adresse" class="petit" style="word-break:break-all"></div>
+        <h2 style="margin-top:12px">Remise à zéro</h2>
+        <p class="petit" style="margin:0;color:#4A5D78">Efface les équipes, les réponses et les votes, par exemple après un test. Les binômes et les objets sont conservés.</p>
+        <button class="btn danger" id="reset">Réinitialiser la partie</button></div></section>
+    </div>
+  </div>
+</main>
+<script type="module" src="console.js"></script>
+</body>
+</html>
