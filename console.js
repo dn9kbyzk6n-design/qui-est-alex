@@ -15,6 +15,7 @@ function brancher(c) {
   $("lien-ecran").href = "ecran.html?p=" + encodeURIComponent(c);
   $("adresse").innerHTML = `<a href="${esc(adresseEleve(c))}" target="_blank" rel="noopener" style="color:#1E4A80">${esc(adresseEleve(c))}</a>`;
   editeursFaits = false;
+  delete $("message").dataset.fait;
   if (desabonner) desabonner();
   $("zone-creation").innerHTML = `<section class="bloc"><p style="margin:0;color:#4A5D78">Connexion à la base de données…</p></section>`;
   desabonner = ecouter(c, (d) => { etat = d; rendre(); });
@@ -37,7 +38,7 @@ function rendre() {
   $("zone-creation").innerHTML = cfg ? "" : `<section class="bloc pile"><h2>La partie ${esc(code)} n'existe pas encore</h2>
     <p style="margin:0">Créez-la avec les 7 binômes et les objets surprises prévus. Vous pourrez les modifier ensuite.</p>
     <button class="btn" data-action="creer" style="align-self:flex-start">Créer la partie ${esc(code)}</button></section>`;
-  if (!cfg) { ["phases", "suivi", "pilote", "message", "ed-objets", "points", "reponses", "ed-binomes"].forEach((id) => ($(id).innerHTML = "")); return; }
+  if (!cfg) { ["phases", "suivi", "pilote", "message", "ed-objets", "points", "reponses", "ed-binomes"].forEach((id) => ($(id).innerHTML = "")); delete $("message").dataset.fait; editeursFaits = false; return; }
   const phase = cfg.phase || "accueil";
   const iPhase = PHASES.findIndex((p) => p.id === phase);
   $("phases").innerHTML = PHASES.map((p, i) => `<li class="${i < iPhase ? "fait" : i === iPhase ? "actuel" : ""}">${i + 1} · ${p.nom}</li>`).join("");
@@ -107,7 +108,7 @@ function rendreSuivi(phase) {
 function rendreMessage() {
   const m = etat.config.message;
   const actif = m && m.texte && Date.now() - (m.t || 0) < 10 * 60 * 1000;
-  if ($("message").dataset.fait) { $("msg-actuel").textContent = actif ? "Affiché : « " + m.texte + " »" : "Aucun message affiché."; return; }
+  if ($("message").dataset.fait && $("msg-actuel")) { $("msg-actuel").textContent = actif ? "Affiché : « " + m.texte + " »" : "Aucun message affiché."; return; }
   $("message").dataset.fait = "1";
   $("message").innerHTML = `<h2>Message aux binômes</h2>
     <p class="petit" style="margin:0 0 8px;color:#4A5D78">S'affiche en haut des cellulaires et sur l'écran projeté pendant 10 minutes.</p>
