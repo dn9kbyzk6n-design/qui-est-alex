@@ -21,7 +21,7 @@ function rendre() {
   const futur = g().futur || {};
   const futurOuvert = !!(g().config && g().config.futurOuvert);
   const actifs = ETUDIANTS.filter((e) => rep[e.id]).length;
-  const parAffiche = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ETUDIANTS.filter((e) => rep[e.id] && rep[e.id][n] && rep[e.id][n].idees).length);
+  const parAffiche = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ETUDIANTS.filter((e) => rep[e.id] && rep[e.id][n] && (rep[e.id][n].idees || rep[e.id][n].reponse)).length);
   const total = parAffiche.reduce((a, b) => a + b, 0);
   const attendu = ETUDIANTS.length * 8;
   const nbFutur = Object.keys(futur).length;
@@ -38,7 +38,7 @@ function rendre() {
       : `<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.9vw;font-size:1.8vw">
         <li><span class="sg" style="color:var(--jaune);font-weight:700">1.</span> Balayez le code QR</li>
         <li><span class="sg" style="color:var(--jaune);font-weight:700">2.</span> Choisissez votre équipe (un cellulaire par équipe)</li>
-        <li><span class="sg" style="color:var(--jaune);font-weight:700">3.</span> Pour chaque affiche, notez les idées les plus pertinentes sur Alex</li></ol>`}
+        <li><span class="sg" style="color:var(--jaune);font-weight:700">3.</span> À chaque affiche, questionnez l'équipe et notez les idées les plus pertinentes sur Alex</li></ol>`}
     </div>
     <div class="pile" style="align-items:center;gap:1vw;flex-shrink:0">
       <img src="${qr}" alt="Code QR vers ${esc(url)}" style="width:18vw;height:18vw;border-radius:1.2vw;background:#fff">
@@ -71,7 +71,8 @@ function texteReponses() {
     t += `=== AFFICHE ${deux(n)} — ${AFFICHES[n].theme} ===\nQuestion : ${AFFICHES[n].question}\n`;
     ETUDIANTS.forEach((e) => {
       const r = rep[e.id] && rep[e.id][n];
-      if (r && r.idees) t += `- ${r.pro ? "[" + r.pro.replace(/\s+/g, " ") + "] " : ""}${r.idees.replace(/\s+/g, " ")}\n`;
+      const p = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      if (r && (r.idees || r.reponse)) t += `- ${r.pro ? "[" + p(r.pro) + "] " : ""}${p(r.idees)}${r.question ? ` (Question posée à l'équipe : ${p(r.question)} — Réponse : ${p(r.reponse)})` : ""}\n`;
     });
     t += "\n";
   }

@@ -1,6 +1,9 @@
 // Qui est Alex? — données du questionnaire (version galerie)
 export const CODE_Q = "ALEX26";
 
+// Nombre minimal de mots par affiche (idées + réponse de l'équipe). Changez ce chiffre au besoin.
+export const MOTS_MIN = 60;
+
 export const ETUDIANTS = [
   { id: "e01", nom: "Léandre et Wiktor", affiche: 1 },
   { id: "e02", nom: "Sarah et Yujin", affiche: 2 },
