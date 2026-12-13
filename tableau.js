@@ -37,7 +37,7 @@ function rendre() {
         <li>Sur votre cellulaire, ouvrez « Le futur d'Alex » et notez 2 ou 3 idées.</li></ol>`
       : `<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.9vw;font-size:1.8vw">
         <li><span class="sg" style="color:var(--jaune);font-weight:700">1.</span> Balayez le code QR</li>
-        <li><span class="sg" style="color:var(--jaune);font-weight:700">2.</span> Choisissez votre nom</li>
+        <li><span class="sg" style="color:var(--jaune);font-weight:700">2.</span> Choisissez votre équipe (un cellulaire par équipe)</li>
         <li><span class="sg" style="color:var(--jaune);font-weight:700">3.</span> Pour chaque affiche, notez les idées les plus pertinentes sur Alex</li></ol>`}
     </div>
     <div class="pile" style="align-items:center;gap:1vw;flex-shrink:0">
@@ -47,7 +47,7 @@ function rendre() {
   </div>
   <div class="participation pile" style="gap:1vw;padding:1.4vw 1.8vw;border-radius:1.2vw;background:var(--deep);border:1px solid rgba(255,255,255,.15)">
     <div class="rangee" style="justify-content:space-between;align-items:baseline">
-      <div style="font-size:1.6vw;font-weight:600">${futurOuvert ? `Idées pour le futur : <span style="color:var(--vert)">${nbFutur} / ${ETUDIANTS.length}</span>` : `${actifs} étudiant(s) sur ${ETUDIANTS.length} en route`}</div>
+      <div style="font-size:1.6vw;font-weight:600">${futurOuvert ? `Idées pour le futur : <span style="color:var(--vert)">${nbFutur} / ${ETUDIANTS.length}</span>` : `${actifs} équipe(s) sur ${ETUDIANTS.length} en route`}</div>
       <div class="sg" style="font-size:2.6vw;font-weight:700;color:var(--vert)">${total} / ${attendu} <span style="font-size:1.3vw;color:var(--texte)">fiches remplies</span></div>
     </div>
     <div class="barre verte" style="height:1.2vw;border-radius:.6vw"><div style="width:${Math.min(100, Math.round(total / attendu * 100))}%"></div></div>
@@ -66,7 +66,7 @@ function rendre() {
 
 function texteReponses() {
   const rep = g().rep || {};
-  let t = "RÉPONSES DE LA CLASSE — Qui est Alex?\n(Chaque ligne = un étudiant, anonyme.)\n\n";
+  let t = "RÉPONSES DE LA CLASSE — Qui est Alex?\n(Chaque ligne = une équipe, anonyme.)\n\n";
   for (let n = 1; n <= 9; n++) {
     t += `=== AFFICHE ${deux(n)} — ${AFFICHES[n].theme} ===\nQuestion : ${AFFICHES[n].question}\n`;
     ETUDIANTS.forEach((e) => {

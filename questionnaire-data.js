@@ -2,20 +2,15 @@
 export const CODE_Q = "ALEX26";
 
 export const ETUDIANTS = [
-  { id: "leandre", nom: "Léandre", affiche: 1 },
-  { id: "wiktor", nom: "Wiktor", affiche: 1 },
-  { id: "sarah", nom: "Sarah", affiche: 2 },
-  { id: "yujin", nom: "Yujin", affiche: 2 },
-  { id: "meriem", nom: "Meriem", affiche: 3 },
-  { id: "marium", nom: "Marium", affiche: 3 },
-  { id: "aimy", nom: "Aimy", affiche: 4 },
-  { id: "dyna", nom: "Dyna", affiche: 4 },
-  { id: "theodore", nom: "Théodore", affiche: 5 },
-  { id: "sophia", nom: "Sophia", affiche: 6 },
-  { id: "mikayla", nom: "Mikayla", affiche: 6 },
-  { id: "rachid", nom: "Rachid", affiche: 7 },
-  { id: "noemie", nom: "Noémie", affiche: 8 },
-  { id: "laila", nom: "Laïla", affiche: 9 }
+  { id: "e01", nom: "Léandre et Wiktor", affiche: 1 },
+  { id: "e02", nom: "Sarah et Yujin", affiche: 2 },
+  { id: "e03", nom: "Meriem et Marium", affiche: 3 },
+  { id: "e04", nom: "Aimy et Dyna", affiche: 4 },
+  { id: "e05", nom: "Théodore", affiche: 5 },
+  { id: "e06", nom: "Sophia et Mikayla", affiche: 6 },
+  { id: "e07", nom: "Rachid", affiche: 7 },
+  { id: "e08", nom: "Noémie", affiche: 8 },
+  { id: "e09", nom: "Laïla", affiche: 9 }
 ];
 
 export const AFFICHES = [

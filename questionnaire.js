@@ -31,8 +31,8 @@ function html() {
 
 function vueNom() {
   return `<div class="pile"><div class="kicker">Profession technologue · TP2B</div><h1>Qui est Alex?</h1>
-  <p class="doux" style="margin:0">Faites le tour des affiches et notez, pour chacune, les idées les plus pertinentes sur Alex.</p></div>
-  <div class="pile"><div style="font-weight:600">Qui êtes-vous?</div>
+  <p class="doux" style="margin:0">En équipe, avec un seul cellulaire : faites le tour des affiches et notez, pour chacune, les idées les plus pertinentes sur Alex.</p></div>
+  <div class="pile"><div style="font-weight:600">Quelle est votre équipe?</div>
   <div class="grille-av">${ETUDIANTS.map((e) => `<button class="choix" data-action="nom" data-id="${e.id}"><span>${esc(e.nom)}</span></button>`).join("")}</div></div>`;
 }
 
@@ -45,7 +45,7 @@ function vueListe() {
   const futurFait = ((g().futur || {})[moi] || {}).idees;
   return `<div class="rangee"><div class="pile" style="gap:2px"><div class="sg" style="font-weight:700;font-size:20px">Bonjour ${esc(e.nom)}!</div>
     <div class="petit doux">Votre affiche : ${deux(e.affiche)}</div></div><span class="espace"></span>
-    <button class="btn lien" data-action="changer">Pas vous?</button></div>
+    <button class="btn lien" data-action="changer">Pas votre équipe?</button></div>
   <div class="pile"><div class="rangee petit" style="font-weight:600"><span>Affiches visitées</span><span class="espace"></span><span style="color:var(--jaune)">${faits} / ${autres.length}</span></div>
   <div class="barre"><div style="width:${Math.round(faits / autres.length * 100)}%"></div></div></div>
   ${toast ? `<div class="bandeau" style="background:var(--vert)">${esc(toast)}</div>` : ""}
@@ -103,7 +103,7 @@ racine.addEventListener("click", async (ev) => {
   const a = el.dataset.action;
   try {
     if (a === "nom") { moi = el.dataset.id; localStorage.setItem("qg_etudiant_" + code, moi); rendre(true); }
-    else if (a === "changer") { if (confirm("Changer de nom? Vos réponses restent enregistrées.")) { moi = null; localStorage.removeItem("qg_etudiant_" + code); rendre(true); } }
+    else if (a === "changer") { if (confirm("Changer d'équipe? Vos réponses restent enregistrées.")) { moi = null; localStorage.removeItem("qg_etudiant_" + code); rendre(true); } }
     else if (a === "ouvrir") { affiche = parseInt(el.dataset.n, 10); vue = "affiche"; toast = ""; scrollTo(0, 0); rendre(true); }
     else if (a === "futur") { vue = "futur"; toast = ""; scrollTo(0, 0); rendre(true); }
     else if (a === "retour") { vue = "liste"; scrollTo(0, 0); rendre(true); }
