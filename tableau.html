@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui est Alex? · Tableau</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .compteurs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .8vw; }
+  .compteurs > div { background: var(--navy2); border: 1px solid rgba(255,255,255,.18); border-radius: .8vw; padding: .7vw; text-align: center; }
+  .compteurs .n { font-family: "Space Grotesk", sans-serif; font-size: 2.2vw; font-weight: 700; color: var(--jaune); line-height: 1.1; }
+  .compteurs .l { font-size: .9vw; color: var(--doux); }
+  .commandes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); }
+  .commandes .btn { min-height: 40px; font-size: 14px; }
+  #copie { width: 100%; height: 160px; display: none; border-radius: 10px; padding: 10px; font: 13px/1.4 Inter, sans-serif; }
+</style>
+</head>
+<body>
+<main id="app" class="ecran"><p class="doux">Chargement…</p></main>
+<script type="module" src="tableau.js"></script>
+</body>
+</html>
